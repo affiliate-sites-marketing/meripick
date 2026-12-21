@@ -3,6 +3,7 @@
 # Uses Shared Infra: shared-postgres (meripick_db), shared-redis (DB 3),
 #                    shared-minio (meripick-media), shared-nginx
 # Prerequisite: cd /opt/shared-infra && docker compose -f docker-compose.vps.yml up -d
+# Deployment: GitHub Actions zero-build CD (GHCR -> VPS /opt/meripick)
 # =============================================================================
 name: ${APP_SLUG:-meripick}
 
