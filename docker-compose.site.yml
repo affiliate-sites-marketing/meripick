@@ -1,0 +1,125 @@
+# =============================================================================
+# MeriPick Site Stack (2 containers: backend + frontend)
+# Uses Shared Infra: shared-postgres (meripick_db), shared-redis (DB 3),
+#                    shared-minio (meripick-media), shared-nginx
+# Prerequisite: cd /opt/shared-infra && docker compose -f docker-compose.vps.yml up -d
+# =============================================================================
+name: ${APP_SLUG:-meripick}
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  backend:
+    image: ${BACKEND_IMAGE:-ghcr.io/affiliate-sites-marketing/meripick-backend:latest}
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ${APP_SLUG:-meripick}-backend
+    restart: unless-stopped
+    mem_limit: 256m
+    logging: *default-logging
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_SLUG: ${APP_SLUG:-meripick}
+      SERVER_PORT: 8080
+      VERTX_EVENT_LOOPS: ${VERTX_EVENT_LOOPS:-2}
+      MALLOC_ARENA_MAX: 2
+      DB_HOST: ${DB_HOST:-shared-postgres}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: ${POSTGRES_DB:-meripick_db}
+      DB_USER: ${POSTGRES_USER:-meripick_user}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_POSTGRES_PASSWORD}
+      DB_POOL_MAX_SIZE: ${DB_POOL_MAX_SIZE:-8}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://shared-minio:9000}
+      MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL:-http://localhost:80/media}
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-CHANGE_ME_MINIO_PASSWORD}
+      MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME:-meripick-media}
+      JWT_SECRET: ${JWT_SECRET:-Q0hBTkdFX01FX0pXVF9TRUNSRVJfNDhfQllURVNfT05fVlBTXzIwMjY=}
+      JWT_ACCESS_TOKEN_EXPIRATION_MS: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:-86400000}
+      JWT_REFRESH_TOKEN_EXPIRATION_MS: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:-604800000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:80,http://meripick.localhost,http://localhost:3005}
+      TWO_FACTOR_ISSUER: ${TWO_FACTOR_ISSUER:-MeriPickProCMS}
+      APP_SITE_URL: ${APP_SITE_URL:-${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}}
+      AFFILIATE_DEFAULT_FALLBACK_URL: ${AFFILIATE_DEFAULT_FALLBACK_URL:-${NEXT_PUBLIC_SITE_URL:-http://localhost:80}}
+      GEOIP_DB_PATH: ${GEOIP_DB_PATH:-/app/geoip/GeoLite2-Country.mmdb}
+      SPRING_AI_OPENAI_API_KEY: ${SPRING_AI_OPENAI_API_KEY:-not-configured}
+      SPRING_AI_OPENAI_BASE_URL: ${SPRING_AI_OPENAI_BASE_URL:-https://openrouter.ai/api}
+      SPRING_AI_OPENAI_MODEL: ${SPRING_AI_OPENAI_MODEL:-openrouter/free}
+      PIXABAY_API_KEY: ${PIXABAY_API_KEY:-}
+      UNSPLASH_ACCESS_KEY: ${UNSPLASH_ACCESS_KEY:-}
+      OPENVERSE_CLIENT_ID: ${OPENVERSE_CLIENT_ID:-}
+      OPENVERSE_CLIENT_SECRET: ${OPENVERSE_CLIENT_SECRET:-}
+      LOG_LEVEL_APP: ${LOG_LEVEL_APP:-INFO}
+    volumes:
+      - ./deploy/geoip:/app/geoip:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${BACKEND_PORT:-8085}:8080"
+    networks:
+      - shared-data-net
+      - shared-gateway-net
+      - shared-minio-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-ghcr.io/affiliate-sites-marketing/meripick-frontend:latest}
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:80}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:80}
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-MeriPick}
+    container_name: ${APP_SLUG:-meripick}-frontend
+    restart: unless-stopped
+    mem_limit: 320m
+    logging: *default-logging
+    depends_on:
+      backend:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_OPTIONS: ${NODE_OPTIONS:---max-old-space-size=256}
+      MALLOC_ARENA_MAX: 2
+      VIPS_CONCURRENCY: 1
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:80}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:80}
+      BACKEND_INTERNAL_URL: http://${APP_SLUG:-meripick}-backend:8080
+      MINIO_INTERNAL_URL: ${MINIO_INTERNAL_URL:-http://shared-minio:9000}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-3005}:3000"
+    networks:
+      - shared-gateway-net
+      - shared-minio-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  shared-data-net:
+    external: true
+    name: shared-data-net
+  shared-gateway-net:
+    external: true
+    name: shared-gateway-net
+  shared-minio-net:
+    external: true
+    name: shared-minio-net

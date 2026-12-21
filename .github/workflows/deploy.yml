@@ -1,0 +1,310 @@
+name: MeriPick Build & Production CD
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.gitignore'
+      - 'LICENSE'
+  workflow_dispatch:
+    inputs:
+      deploy_to_vps:
+        description: "Deploy automatically to production VPS over SSH"
+        required: false
+        default: true
+        type: boolean
+      force_rebuild:
+        description: "Force rebuild both backend and frontend images"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: deploy-meripick
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  changes:
+    name: Detect Changed Services
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.decide.outputs.backend }}
+      frontend: ${{ steps.decide.outputs.frontend }}
+      compose: ${{ steps.decide.outputs.compose }}
+      owner_repo: ${{ steps.repo.outputs.owner_repo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Normalize Repository Image Prefix
+        id: repo
+        run: echo "owner_repo=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
+
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+            frontend:
+              - 'frontend/**'
+            compose:
+              - 'docker-compose.site.yml'
+              - 'deploy/**'
+
+      - name: Decide Services to Build & Deploy
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_rebuild }}" = "true" ]; then
+            echo "backend=true" >> "$GITHUB_OUTPUT"
+            echo "frontend=true" >> "$GITHUB_OUTPUT"
+            echo "compose=true" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            echo "backend=true" >> "$GITHUB_OUTPUT"
+            echo "frontend=true" >> "$GITHUB_OUTPUT"
+            echo "compose=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "backend=${{ steps.filter.outputs.backend }}" >> "$GITHUB_OUTPUT"
+            echo "frontend=${{ steps.filter.outputs.frontend }}" >> "$GITHUB_OUTPUT"
+            echo "compose=${{ steps.filter.outputs.compose }}" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-backend:
+    name: Compile & Build Quarkus Native Backend Image (GHCR)
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Compile Quarkus Backend (Java 21)
+        working-directory: backend
+        run: mvn -B compile
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Backend Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ needs.changes.outputs.owner_repo }}-backend:latest
+            ${{ env.REGISTRY }}/${{ needs.changes.outputs.owner_repo }}-backend:${{ github.sha }}
+          cache-from: type=gha,scope=meripick-backend
+          cache-to: type=gha,mode=max,scope=meripick-backend
+
+  build-frontend:
+    name: TypeCheck & Build Frontend Image (GHCR)
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Frontend Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL || 'https://meripick.com' }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://meripick.com' }}
+            NEXT_PUBLIC_SITE_NAME=${{ vars.NEXT_PUBLIC_SITE_NAME || 'MeriPick' }}
+          tags: |
+            ${{ env.REGISTRY }}/${{ needs.changes.outputs.owner_repo }}-frontend:latest
+            ${{ env.REGISTRY }}/${{ needs.changes.outputs.owner_repo }}-frontend:${{ github.sha }}
+          cache-from: type=gha,scope=meripick-frontend
+          cache-to: type=gha,mode=max,scope=meripick-frontend
+
+  deploy-production:
+    name: Pull & Deploy MeriPick on VPS (Zero-Build)
+    needs: [changes, build-backend, build-frontend]
+    if: >-
+      always() &&
+      !contains(needs.*.result, 'failure') &&
+      !contains(needs.*.result, 'cancelled') &&
+      (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.compose == 'true') &&
+      (github.event_name == 'push' || inputs.deploy_to_vps == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check VPS SSH Configuration
+        id: vps_check
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -n "$VPS_HOST" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "VPS_HOST secret is not set; skipping SSH deploy."
+          fi
+
+      - name: Deploy Prebuilt Images to VPS over SSH
+        if: steps.vps_check.outputs.configured == 'true'
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -e
+            DEPLOY_PATH="${{ secrets.VPS_DEPLOY_PATH || '/opt/meripick' }}"
+            COMPOSE_TARGET="${{ vars.COMPOSE_FILE || 'docker-compose.site.yml' }}"
+            CHANGED_BE="${{ needs.changes.outputs.backend }}"
+            CHANGED_FE="${{ needs.changes.outputs.frontend }}"
+            CHANGED_COMPOSE="${{ needs.changes.outputs.compose }}"
+
+            echo "==> Deploying MeriPick (backend=${CHANGED_BE}, frontend=${CHANGED_FE}, compose=${CHANGED_COMPOSE})..."
+            cd "$DEPLOY_PATH"
+            git pull origin main
+
+            docker network inspect shared-data-net >/dev/null 2>&1 || docker network create shared-data-net
+            docker network inspect shared-minio-net >/dev/null 2>&1 || docker network create shared-minio-net
+            docker network inspect shared-gateway-net >/dev/null 2>&1 || docker network create shared-gateway-net
+
+            for req_c in shared-postgres shared-minio shared-nginx; do
+              if ! docker ps --format '{{.Names}}' | grep -qx "$req_c"; then
+                echo "ERROR: $req_c is not running! Start /opt/shared-infra first."
+                exit 1
+              fi
+            done
+
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+            # Safety: take a quick pre-deploy DB snapshot before any backend migration
+            if [ "$CHANGED_BE" = "true" ]; then
+              PG_C=$(docker ps --format '{{.Names}}' | grep -E '^(meripick-postgres|shared-postgres)$' | head -n1 || true)
+              if [ -n "$PG_C" ]; then
+                mkdir -p /opt/backups/pre-deploy
+                PG_U=$(docker exec "$PG_C" sh -c 'echo "${POSTGRES_USER:-meripick_user}"' | tr -d '\r')
+                SNAP="/opt/backups/pre-deploy/meripick_db_$(date +%Y%m%d_%H%M%S).dump"
+                echo "==> Taking pre-deploy DB snapshot -> $SNAP"
+                docker exec "$PG_C" pg_dump -U "$PG_U" -Fc meripick_db > "$SNAP"
+                find /opt/backups/pre-deploy -type f -name 'meripick_db_*.dump' -mtime +7 -delete
+                if [ -f /opt/shared-infra/.env.backup ] && command -v rclone >/dev/null 2>&1; then
+                  (
+                    source /opt/shared-infra/.env.backup
+                    export RCLONE_CONFIG_B2BACKUP_TYPE="b2"
+                    export RCLONE_CONFIG_B2BACKUP_ACCOUNT="${B2_KEY_ID}"
+                    export RCLONE_CONFIG_B2BACKUP_KEY="${B2_APP_KEY}"
+                    rclone copyto "$SNAP" "b2backup:${B2_BUCKET:-aff-vps-backup}/postgres/pre-deploy/$(basename "$SNAP")" || true
+                  )
+                fi
+              fi
+            fi
+
+            SERVICES=""
+            [ "$CHANGED_BE" = "true" ] && SERVICES="$SERVICES backend"
+            [ "$CHANGED_FE" = "true" ] && SERVICES="$SERVICES frontend"
+
+            if [ "$CHANGED_COMPOSE" = "true" ]; then
+              echo "==> Compose changed: pulling updated images & reconciling full stack (no VPS build)..."
+              [ -n "$SERVICES" ] && docker compose -f "$COMPOSE_TARGET" pull $SERVICES
+              docker compose -f "$COMPOSE_TARGET" up -d --no-build --remove-orphans
+            elif [ -n "$SERVICES" ]; then
+              echo "==> Pulling prebuilt GHCR image(s):$SERVICES"
+              docker compose -f "$COMPOSE_TARGET" pull $SERVICES
+              docker compose -f "$COMPOSE_TARGET" up -d --no-build --no-deps $SERVICES
+            fi
+
+            docker logout ghcr.io >/dev/null 2>&1 || true
+
+            # Post-deploy health verification
+            if [ "$CHANGED_BE" = "true" ] || [ "$CHANGED_COMPOSE" = "true" ]; then
+              echo "==> Waiting for meripick-backend /actuator/health..."
+              for i in $(seq 1 30); do
+                if docker exec meripick-backend curl -sf http://127.0.0.1:8080/actuator/health 2>/dev/null | grep -q '"UP"'; then
+                  echo "    meripick-backend is UP!"
+                  break
+                fi
+                sleep 2
+              done
+            fi
+
+            docker image prune -f
+            echo "==> MeriPick zero-build deployment finished successfully!"
+
+  notify-telegram:
+    name: Notify Telegram
+    needs: [changes, build-backend, build-frontend, deploy-production]
+    if: >-
+      always() &&
+      (needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.compose == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send Telegram Deploy Notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DEPLOY_RESULT: ${{ needs.deploy-production.result }}
+          BE_RESULT: ${{ needs.build-backend.result }}
+          FE_RESULT: ${{ needs.build-frontend.result }}
+          CHANGED_BE: ${{ needs.changes.outputs.backend }}
+          CHANGED_FE: ${{ needs.changes.outputs.frontend }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; skipping notification."
+            exit 0
+          fi
+          SHORT_SHA="${GITHUB_SHA::7}"
+          FIRST_LINE=$(printf '%s' "$COMMIT_MSG" | head -n1 | cut -c1-120)
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$DEPLOY_RESULT" = "success" ]; then
+            HEADER="✅ MeriPick Deploy OK"
+          else
+            HEADER="❌ MeriPick Deploy FAILED (deploy=${DEPLOY_RESULT}, be=${BE_RESULT}, fe=${FE_RESULT})"
+          fi
+          MSG=$(printf "%s\nCommit: %s (%s)\nServices: backend=%s, frontend=%s\nActor: %s\nRun: %s" \
+            "$HEADER" "$SHORT_SHA" "$FIRST_LINE" "$CHANGED_BE" "$CHANGED_FE" "$GITHUB_ACTOR" "$RUN_URL")
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=${TELEGRAM_CHAT_ID}" \
+            -d "disable_web_page_preview=true" \
+            --data-urlencode "text=${MSG}" >/dev/null || echo "WARN: Telegram notify failed"

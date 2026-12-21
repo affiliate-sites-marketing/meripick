@@ -1,0 +1,60 @@
+# =============================================================================
+# MeriPick Local Dev Stack (2 containers: backend + frontend)
+# Uses shared-postgres, shared-redis & shared-minio from ../shared-infra
+# Prerequisite: docker compose -f ../shared-infra/docker-compose.shared.yml up -d
+# =============================================================================
+name: ${APP_SLUG:-meripick}
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ${APP_SLUG:-meripick}-backend:local
+    container_name: ${APP_SLUG:-meripick}-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env.dev
+        required: false
+    environment:
+      DB_HOST: shared-postgres
+      DB_PORT: 5432
+      MINIO_ENDPOINT: http://shared-minio:9000
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8081}:8081"
+    networks:
+      - shared-data-net
+      - shared-minio-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8081}
+        NEXT_PUBLIC_SITE_URL: http://localhost:${FRONTEND_PORT:-3001}
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-MeriPick}
+    image: ${APP_SLUG:-meripick}-frontend:local
+    container_name: ${APP_SLUG:-meripick}-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NODE_OPTIONS: --max-old-space-size=256
+      NEXT_PUBLIC_API_URL: http://localhost:${BACKEND_PORT:-8081}
+      NEXT_PUBLIC_SITE_URL: http://localhost:${FRONTEND_PORT:-3001}
+      BACKEND_INTERNAL_URL: http://${APP_SLUG:-meripick}-backend:8081
+      MINIO_INTERNAL_URL: http://shared-minio:9000
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3001}:3000"
+    networks:
+      - shared-data-net
+      - shared-minio-net
+
+networks:
+  shared-data-net:
+    external: true
+    name: shared-data-net
+  shared-minio-net:
+    external: true
+    name: shared-minio-net
