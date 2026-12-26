@@ -5,6 +5,7 @@ import com.meripick.portal.common.exception.AppException;
 import com.meripick.portal.common.util.JsonUtils;
 import com.meripick.portal.common.util.SlugUtils;
 import com.meripick.portal.modules.post.entity.PostEntity;
+import com.meripick.portal.modules.post.enums.PostStatus;
 import com.meripick.portal.modules.post.repository.PostRepository;
 import com.meripick.portal.modules.post.service.PostPublicService.PostDetailResponse;
 import com.meripick.portal.modules.post.service.PostPublicService.PostSummaryResponse;
@@ -109,7 +110,7 @@ public class PostAdminService {
         if (req == null || req.socialShare() == null || !Boolean.TRUE.equals(req.socialShare().enabled())) {
             return;
         }
-        if (!"PUBLISHED".equalsIgnoreCase(p.status)) {
+        if (!PostStatus.PUBLISHED.matches(p.status)) {
             return;
         }
         socialService.autoSharePostIfNotExists(
@@ -134,7 +135,7 @@ public class PostAdminService {
         copy.content = src.content;
         copy.readTime = src.readTime;
         copy.rating = src.rating;
-        copy.status = "DRAFT";
+        copy.status = PostStatus.DRAFT.name();
         copy.isActive = false;
         copy.publishedAt = Instant.now();
         copy.tags = src.tags;

@@ -1,5 +1,7 @@
 package com.meripick.portal.modules.tracking.service;
 
+
+import com.meripick.portal.common.http.SharedHttpClient;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.meripick.portal.modules.tracking.entity.AdPixelEntity;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -25,7 +27,7 @@ public class TikTokEapiClient {
     @Inject
     public TikTokEapiClient(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
-        this.httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
+        this.httpClient = SharedHttpClient.defaultClient();
     }
 
     public MetaCapiClient.CapiResult sendEvent(

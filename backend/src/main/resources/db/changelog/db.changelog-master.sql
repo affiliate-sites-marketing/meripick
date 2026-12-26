@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset meripick:001-baseline-schema-and-seed splitStatements:true endDelimiter:;
+--changeset heygoodly:001-baseline-schema-and-seed splitStatements:true endDelimiter:;
 --preconditions onFail:MARK_RAN
 --precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users'
 
@@ -128,7 +128,7 @@ CREATE TABLE public.media_items (
     id bigint NOT NULL,
     name character varying(255) NOT NULL,
     object_key character varying(500) NOT NULL,
-    bucket character varying(100) DEFAULT 'meripick-media'::character varying NOT NULL,
+    bucket character varying(100) DEFAULT 'heygoodly-media'::character varying NOT NULL,
     url character varying(500) NOT NULL,
     category character varying(50) DEFAULT 'articles'::character varying NOT NULL,
     size_bytes bigint,
@@ -657,11 +657,11 @@ INSERT INTO public.menus (id, parent_id, "position", title, target_type, target_
 INSERT INTO public.menus (id, parent_id, "position", title, target_type, target_value, image_icon, sort_order, is_active, created_at, updated_at) VALUES (10, NULL, 'footer', 'Privacy Policy', 'page', '/privacy-policy', NULL, 5, true, '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00');
 INSERT INTO public.menus (id, parent_id, "position", title, target_type, target_value, image_icon, sort_order, is_active, created_at, updated_at) VALUES (11, NULL, 'footer', 'Terms of Service', 'page', '/terms', NULL, 6, true, '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00');
 INSERT INTO public.menus (id, parent_id, "position", title, target_type, target_value, image_icon, sort_order, is_active, created_at, updated_at) VALUES (12, NULL, 'footer', 'Contact Us', 'url', '/contact-us', NULL, 7, true, '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00');
-INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (1, 'About Us', 'about-us', NULL, '<h2>Welcome to MeriPick - The Premier Shopping & Savings Destination</h2><p>MeriPick was built with a single focused goal: ensuring shoppers never pay full retail price online again. Founded by veteran e-commerce and affiliate specialists, our platform bridges consumers with trusted direct-to-consumer (DTC) brands across the globe.</p><h3>Our Verification Standards</h3><p>Unlike generic coupon scrapers, our editorial team personally hand-tests each coupon code on live merchant shopping carts every single day. If a code fails to discount an order, we immediately remove or flag it.</p>', true, 1, 'About MeriPick - Trusted Deals, Coupons & Editorial Reviews', 'Learn about MeriPick mission, our expert coupon verification process, and how we help millions of online shoppers save money safely.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
-INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (2, 'Affiliate Disclosure', 'affiliate-disclosure', NULL, '<h2>Affiliate Disclosure & Transparency Policy</h2><p>In compliance with Federal Trade Commission (FTC) guidelines, MeriPick maintains full transparency regarding our merchant partnerships. When you click through our affiliate links (such as /go/ or /out/) and complete a purchase, we may earn an affiliate commission at no additional cost to you.</p><p>This compensation supports our editorial team and website maintenance. Our reviews and rankings remain strictly objective and unbiased.</p>', true, 2, 'Affiliate Disclosure - MeriPick Transparency & FTC Compliance', 'Read the MeriPick FTC affiliate disclosure policy explaining affiliate tracking links, commissions, and editorial independence.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
-INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (3, 'Privacy Policy', 'privacy-policy', NULL, '<h2>Privacy Policy</h2><p>At MeriPick, accessible from https://meripick.com, the privacy of our visitors is of paramount importance. This Privacy Policy documents the types of information collected and how we use it in accordance with GDPR and CCPA regulations.</p><p>We do not sell personal data. Information collected via server logs and cookies is utilized strictly to analyze trends, administer the site, and track outbound affiliate referrals.</p>', true, 3, 'Privacy Policy - MeriPick', 'MeriPick Privacy Policy regarding cookies, user data protection, and compliance with GDPR and CCPA regulations.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
-INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (4, 'Terms of Service', 'terms', NULL, '<h2>Terms of Service</h2><p>By accessing the MeriPick website, you agree to abide by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.</p><p>Coupon codes and discount promotions provided on MeriPick are subject to merchant terms and may expire without prior notice.</p>', true, 4, 'Terms of Service - MeriPick', 'Review the terms of service governing usage of the MeriPick website and discount coupon services.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
-INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (5, 'Editorial Guidelines', 'editorial-guidelines', NULL, '<h2>Editorial Independence & Laboratory Testing Standards</h2><p>Every hardware review, software benchmark, and merchant coupon assessment published on MeriPick follows strict editorial independence protocols. Commercial partnerships and affiliate networks have zero influence over product scores, pros and cons lists, or editorial verdicts.</p><h3>Hands-On Verification Methodology</h3><p>Products undergo multi-week real-world durability and performance testing before publication. Promotional codes are verified directly against live merchant checkouts and audited continuously.</p>', true, 5, 'Editorial Guidelines & Testing Methodology - MeriPick', 'Learn how MeriPick editors independently test products, verify merchant coupon codes, and maintain strict editorial integrity.', '2026-11-17 13:32:49.522221+00', '2026-11-17 13:32:49.522221+00', NULL, false);
+INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (1, 'About Us', 'about-us', NULL, '<h2>Welcome to HeyGoodly - The Premier Shopping & Savings Destination</h2><p>HeyGoodly was built with a single focused goal: ensuring shoppers never pay full retail price online again. Founded by veteran e-commerce and affiliate specialists, our platform bridges consumers with trusted direct-to-consumer (DTC) brands across the globe.</p><h3>Our Verification Standards</h3><p>Unlike generic coupon scrapers, our editorial team personally hand-tests each coupon code on live merchant shopping carts every single day. If a code fails to discount an order, we immediately remove or flag it.</p>', true, 1, 'About HeyGoodly - Trusted Deals, Coupons & Editorial Reviews', 'Learn about HeyGoodly mission, our expert coupon verification process, and how we help millions of online shoppers save money safely.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
+INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (2, 'Affiliate Disclosure', 'affiliate-disclosure', NULL, '<h2>Affiliate Disclosure & Transparency Policy</h2><p>In compliance with Federal Trade Commission (FTC) guidelines, HeyGoodly maintains full transparency regarding our merchant partnerships. When you click through our affiliate links (such as /go/ or /out/) and complete a purchase, we may earn an affiliate commission at no additional cost to you.</p><p>This compensation supports our editorial team and website maintenance. Our reviews and rankings remain strictly objective and unbiased.</p>', true, 2, 'Affiliate Disclosure - HeyGoodly Transparency & FTC Compliance', 'Read the HeyGoodly FTC affiliate disclosure policy explaining affiliate tracking links, commissions, and editorial independence.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
+INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (3, 'Privacy Policy', 'privacy-policy', NULL, '<h2>Privacy Policy</h2><p>At HeyGoodly, accessible from https://heygoodly.com, the privacy of our visitors is of paramount importance. This Privacy Policy documents the types of information collected and how we use it in accordance with GDPR and CCPA regulations.</p><p>We do not sell personal data. Information collected via server logs and cookies is utilized strictly to analyze trends, administer the site, and track outbound affiliate referrals.</p>', true, 3, 'Privacy Policy - HeyGoodly', 'HeyGoodly Privacy Policy regarding cookies, user data protection, and compliance with GDPR and CCPA regulations.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
+INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (4, 'Terms of Service', 'terms', NULL, '<h2>Terms of Service</h2><p>By accessing the HeyGoodly website, you agree to abide by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.</p><p>Coupon codes and discount promotions provided on HeyGoodly are subject to merchant terms and may expire without prior notice.</p>', true, 4, 'Terms of Service - HeyGoodly', 'Review the terms of service governing usage of the HeyGoodly website and discount coupon services.', '2026-11-17 13:32:48.692375+00', '2026-11-17 13:32:48.692375+00', NULL, false);
+INSERT INTO public.pages (id, title, slug, image, content, is_active, sort_order, meta_title, meta_description, created_at, updated_at, created_by, is_deleted) VALUES (5, 'Editorial Guidelines', 'editorial-guidelines', NULL, '<h2>Editorial Independence & Laboratory Testing Standards</h2><p>Every hardware review, software benchmark, and merchant coupon assessment published on HeyGoodly follows strict editorial independence protocols. Commercial partnerships and affiliate networks have zero influence over product scores, pros and cons lists, or editorial verdicts.</p><h3>Hands-On Verification Methodology</h3><p>Products undergo multi-week real-world durability and performance testing before publication. Promotional codes are verified directly against live merchant checkouts and audited continuously.</p>', true, 5, 'Editorial Guidelines & Testing Methodology - HeyGoodly', 'Learn how HeyGoodly editors independently test products, verify merchant coupon codes, and maintain strict editorial integrity.', '2026-11-17 13:32:49.522221+00', '2026-11-17 13:32:49.522221+00', NULL, false);
 INSERT INTO public.permissions (id, module, action, code, name, description) VALUES (1, 'Auth', 'access', 'backend.access', 'Access Backend', 'Permission to log into ProCMS administration panel');
 INSERT INTO public.permissions (id, module, action, code, name, description) VALUES (2, 'Category', 'view', 'category.view', 'View Categories', 'Permission to view category list');
 INSERT INTO public.permissions (id, module, action, code, name, description) VALUES (3, 'Category', 'create', 'category.create', 'Create Category', 'Permission to add new categories');
@@ -786,7 +786,7 @@ INSERT INTO public.role_permissions (role_id, permission_id) VALUES (1, 51);
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (3, 'no_index', 'false', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (4, 'search_store_enabled', 'true', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (7, 'meta_description', 'Discover verified promo codes, discounts, exclusive deals, and honest shopping reviews to save more every day.', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (8, 'two_factor_issuer', 'MeriPickProCMS', 'security', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (8, 'two_factor_issuer', 'HeyGoodlyProCMS', 'security', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (9, 'two_factor_window_size', '3', 'security', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (10, 'two_factor_dev_bypass_enabled', 'true', 'security', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (11, 'two_factor_dev_otp', '884219', 'security', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
@@ -808,22 +808,22 @@ INSERT INTO public.system_settings (id, setting_key, setting_value, category, cr
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (31, 'header_ads_title', 'Seasonal Consumer Tech & Smart Home Clearance Deals', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (32, 'header_ads_description', 'Hand-tested promo codes checked against live merchant checkouts.', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (33, 'header_ads_button_text', 'Discover', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (34, 'header_ads_banner_url', 'https://www.anker.com/?cj_ref=meripick', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (34, 'header_ads_banner_url', 'https://www.anker.com/?cj_ref=heygoodly', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (35, 'header_ads_banner_img', 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=728&h=90&fit=crop&q=80', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (36, 'affiliate_redirect_prefix', '/out/', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (37, 'affiliate_amazon_tag', 'meripick-20', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (37, 'affiliate_amazon_tag', 'heygoodly-20', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (38, 'affiliate_impact_id', 'HG_IMP_49102', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (39, 'affiliate_cj_id', 'HG_CJ_881920', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (40, 'affiliate_shareasale_id', 'HG_SAS_11029', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (41, 'affiliate_disclosure', 'MeriPick is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (41, 'affiliate_disclosure', 'HeyGoodly is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you.', 'monetization', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (42, 'newsletter_enabled', 'true', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (43, 'newsletter_eyebrow', 'The MeriPick Dispatch', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (43, 'newsletter_eyebrow', 'The HeyGoodly Dispatch', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (44, 'newsletter_title', 'Independent Reviews & Product Tests, Weekly', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (45, 'newsletter_description', 'Zero sponsored ranking manipulation. Join 45,000+ smart readers who rely on our independent testing laboratory.', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (46, 'newsletter_placeholder', 'Enter your email address...', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (47, 'newsletter_button_text', 'Subscribe', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (48, 'newsletter_success_message', 'Thank you for subscribing! Watch your inbox for the next Dispatch.', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (49, 'newsletter_welcome_subject', 'Welcome to MeriPick Dispatch - Your Tech & Deal Briefing', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (49, 'newsletter_welcome_subject', 'Welcome to HeyGoodly Dispatch - Your Tech & Deal Briefing', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (50, 'newsletter_double_optin', 'false', 'newsletter', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (51, 'custom_head_code', '', 'seo', '2026-11-17 13:32:49.64975+00', '2026-11-17 13:32:49.64975+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (52, 'holiday_theme_mode', 'off', 'general', '2026-11-17 13:32:49.651344+00', '2026-11-17 13:32:49.651344+00');
@@ -831,18 +831,18 @@ INSERT INTO public.system_settings (id, setting_key, setting_value, category, cr
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (54, 'holiday_effects_enabled', 'true', 'general', '2026-11-17 13:32:49.651344+00', '2026-11-17 13:32:49.651344+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (55, 'holiday_country_overrides', '{}', 'general', '2026-11-17 13:32:49.652854+00', '2026-11-17 13:32:49.652854+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (56, 'holiday_custom_rules', '[]', 'general', '2026-11-17 13:32:49.652854+00', '2026-11-17 13:32:49.652854+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (1, 'site_name', 'MeriPick', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (2, 'site_slogan', 'MeriPick - Smart News & Hot Deals', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (15, 'contact_email', 'contact@meripick.com', 'general', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (22, 'canonical_url', 'https://meripick.com', 'seo', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (5, 'footer_copyright', '© 2026 MeriPick. All rights reserved.', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
-INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (6, 'meta_title', 'MeriPick - Latest Deals, Verified Coupons & Shopping Reviews 2026', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (1, 'site_name', 'HeyGoodly', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (2, 'site_slogan', 'HeyGoodly - Smart News & Hot Deals', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (15, 'contact_email', 'contact@heygoodly.com', 'general', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (22, 'canonical_url', 'https://heygoodly.com', 'seo', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:32:49.517805+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (5, 'footer_copyright', '© 2026 HeyGoodly. All rights reserved.', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
+INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (6, 'meta_title', 'HeyGoodly - Latest Deals, Verified Coupons & Shopping Reviews 2026', 'general', '2026-11-17 13:32:48.688092+00', '2026-11-17 13:32:48.688092+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (18, 'site_logo', '', 'general', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:37:48.415674+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (19, 'site_favicon', '', 'general', '2026-11-17 13:32:49.517805+00', '2026-11-17 13:37:48.415742+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (57, 'brand_theme_preset', 'emerald', 'general', '2026-11-18 13:25:37.876934+00', '2026-11-18 13:25:37.876934+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (58, 'brand_primary_color', '#047857', 'general', '2026-11-18 13:25:37.897318+00', '2026-11-18 13:25:37.897318+00');
 INSERT INTO public.system_settings (id, setting_key, setting_value, category, created_at, updated_at) VALUES (59, 'brand_hover_color', '#065F46', 'general', '2026-11-18 13:25:37.89866+00', '2026-11-18 13:25:37.89866+00');
-INSERT INTO public.users (id, role_id, full_name, email, password_hash, phone, avatar, department, timezone, bio, social_x, social_linkedin, is_super_admin, is_active, two_factor_enabled, two_factor_secret, two_factor_recovery_codes, last_login_at, last_login_ip, login_count, password_updated_at, must_change_password, created_at, updated_at, created_by, is_deleted, notification_preferences) VALUES (1, 1, 'Super Administrator', 'admin@meripick.com', '$2a$10$/EF2bJuYWtuJ4FlTBTgg/OnjMdJ.lV/msi00C5oCushFZXY7k2EO2', '+1 (800) 555-0199', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80', 'Core Operations & Affiliate Strategy', 'America/New_York (EST / UTC-5)', 'Senior editor and technical administrator overseeing MeriPick affiliate pipelines, verified deal indexing, and laboratory benchmark integrity.', 'https://x.com/meripick_admin', 'https://linkedin.com/in/meripick', true, true, false, NULL, NULL, NULL, NULL, 0, '2026-11-17 13:32:49.655955+00', false, '2026-11-17 13:32:48.678355+00', '2026-11-18 13:17:42.022364+00', 'system', false, '{"browserPush": false, "twoFaChanges": true, "securityLogins": true, "commissionSpikes": true, "customerFeedback": true, "couponExpirations": true}');
+INSERT INTO public.users (id, role_id, full_name, email, password_hash, phone, avatar, department, timezone, bio, social_x, social_linkedin, is_super_admin, is_active, two_factor_enabled, two_factor_secret, two_factor_recovery_codes, last_login_at, last_login_ip, login_count, password_updated_at, must_change_password, created_at, updated_at, created_by, is_deleted, notification_preferences) VALUES (1, 1, 'Super Administrator', 'admin@heygoodly.com', '$2a$10$/EF2bJuYWtuJ4FlTBTgg/OnjMdJ.lV/msi00C5oCushFZXY7k2EO2', '+1 (800) 555-0199', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80', 'Core Operations & Affiliate Strategy', 'America/New_York (EST / UTC-5)', 'Senior editor and technical administrator overseeing HeyGoodly affiliate pipelines, verified deal indexing, and laboratory benchmark integrity.', 'https://x.com/heygoodly_admin', 'https://linkedin.com/in/heygoodly', true, true, false, NULL, NULL, NULL, NULL, 0, '2026-11-17 13:32:49.655955+00', false, '2026-11-17 13:32:48.678355+00', '2026-11-18 13:17:42.022364+00', 'system', false, '{"browserPush": false, "twoFaChanges": true, "securityLogins": true, "commissionSpikes": true, "customerFeedback": true, "couponExpirations": true}');
 INSERT INTO public.user_preferences (id, user_id, theme_mode, locale, created_at, updated_at) VALUES (1, 1, 'dark', 'vi', '2026-11-18 13:23:02.764789+00', '2026-11-18 13:24:19.985019+00');
 SELECT pg_catalog.setval('public.i18n_messages_id_seq', 124, true);
 SELECT pg_catalog.setval('public.menus_id_seq', 12, true);
@@ -1031,7 +1031,7 @@ ALTER TABLE ONLY public.user_preferences
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_role_id_fkey FOREIGN KEY (role_id) REFERENCES public.roles(id) ON DELETE RESTRICT;
 
---changeset meripick:002-ensure-user-preferences splitStatements:true endDelimiter:;
+--changeset heygoodly:002-ensure-user-preferences splitStatements:true endDelimiter:;
 CREATE TABLE IF NOT EXISTS public.user_preferences (
     id BIGSERIAL PRIMARY KEY,
     user_id BIGINT NOT NULL UNIQUE REFERENCES public.users(id) ON DELETE CASCADE,
@@ -1043,7 +1043,7 @@ CREATE TABLE IF NOT EXISTS public.user_preferences (
 CREATE INDEX IF NOT EXISTS idx_user_preferences_user_id ON public.user_preferences(user_id);
 INSERT INTO public.user_preferences (user_id, theme_mode, locale) SELECT id, 'light', 'en' FROM public.users ON CONFLICT (user_id) DO NOTHING;
 
---changeset meripick:003-performance-indexes splitStatements:true endDelimiter:;
+--changeset heygoodly:003-performance-indexes splitStatements:true endDelimiter:;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE INDEX IF NOT EXISTS idx_stores_public_sort ON public.stores (sort_order, id) WHERE is_deleted = false AND is_active = true;
 CREATE INDEX IF NOT EXISTS idx_stores_public_clicks ON public.stores (af_visit_count DESC, id) WHERE is_deleted = false AND is_active = true;
@@ -1066,7 +1066,7 @@ CREATE INDEX IF NOT EXISTS idx_stores_tags_gin ON public.stores USING gin (tags)
 CREATE INDEX IF NOT EXISTS idx_media_items_tags_gin ON public.media_items USING gin (tags);
 CREATE INDEX IF NOT EXISTS idx_offers_tags_gin ON public.offers USING gin (tags);
 
---changeset meripick:004-store-template-library splitStatements:true endDelimiter:;
+--changeset heygoodly:004-store-template-library splitStatements:true endDelimiter:;
 CREATE TABLE IF NOT EXISTS public.store_review_templates (
     id BIGSERIAL PRIMARY KEY,
     category VARCHAR(50) NOT NULL DEFAULT 'savings',
@@ -1102,7 +1102,7 @@ CREATE INDEX IF NOT EXISTS idx_store_faq_templates_active
     ON public.store_faq_templates (is_deleted, is_default, sort_order, id);
 
 
---changeset meripick:005-seed-default-review-templates splitStatements:true endDelimiter:;
+--changeset heygoodly:005-seed-default-review-templates splitStatements:true endDelimiter:;
 INSERT INTO public.store_review_templates (category, title, reviewer_name, rating, review_date_label, is_verified, comment_template, sort_order, created_by)
 SELECT v.category, v.title, v.reviewer_name, v.rating, v.review_date_label, TRUE, v.comment_template, v.sort_order, 'system'
 FROM (VALUES
@@ -1128,7 +1128,7 @@ FROM (VALUES
 WHERE NOT EXISTS (SELECT 1 FROM public.store_review_templates);
 
 
---changeset meripick:006-post-hero-and-featured-at splitStatements:true endDelimiter:;
+--changeset heygoodly:006-post-hero-and-featured-at splitStatements:true endDelimiter:;
 ALTER TABLE public.posts ADD COLUMN IF NOT EXISTS is_hero BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE public.posts ADD COLUMN IF NOT EXISTS featured_at TIMESTAMPTZ;
 UPDATE public.posts SET featured_at = COALESCE(updated_at, published_at, created_at) WHERE is_featured = TRUE AND featured_at IS NULL;
@@ -1136,7 +1136,7 @@ CREATE INDEX IF NOT EXISTS idx_posts_public_hero ON public.posts (is_hero, updat
 CREATE INDEX IF NOT EXISTS idx_posts_public_featured_at ON public.posts (featured_at DESC, id DESC) WHERE is_deleted = false AND is_active = true AND is_featured = true;
 
 
---changeset meripick:007-ensure-other-post-category splitStatements:true endDelimiter:;
+--changeset heygoodly:007-ensure-other-post-category splitStatements:true endDelimiter:;
 INSERT INTO public.categories (name, slug, type, is_active, show_on_home, sort_order, description, is_deleted, created_by, created_at, updated_at)
 SELECT 'Other', 'other', 'post', TRUE, TRUE, 999, 'General articles, guides, and miscellaneous reviews.', FALSE, 'system', NOW(), NOW()
 WHERE NOT EXISTS (SELECT 1 FROM public.categories WHERE slug = 'other');
@@ -1145,17 +1145,17 @@ SET category_id = (SELECT id FROM public.categories WHERE slug = 'other' LIMIT 1
 WHERE category_id IS NULL AND is_deleted = FALSE;
 
 
---changeset meripick:008-store-display-domain splitStatements:true endDelimiter:;
+--changeset heygoodly:008-store-display-domain splitStatements:true endDelimiter:;
 ALTER TABLE public.stores ADD COLUMN IF NOT EXISTS display_domain VARCHAR(255);
 
 
---changeset meripick:009-media-soft-delete-and-replace splitStatements:true endDelimiter:;
+--changeset heygoodly:009-media-soft-delete-and-replace splitStatements:true endDelimiter:;
 ALTER TABLE public.media_items ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE public.media_items ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
 CREATE INDEX IF NOT EXISTS idx_media_items_is_deleted ON public.media_items (is_deleted, created_at DESC);
 
 
---changeset meripick:010-ai-provider-configs splitStatements:true endDelimiter:;
+--changeset heygoodly:010-ai-provider-configs splitStatements:true endDelimiter:;
 CREATE TABLE IF NOT EXISTS public.ai_provider_configs (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(150) NOT NULL,
@@ -1175,7 +1175,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_provider_configs_active
     ON public.ai_provider_configs (is_deleted, is_active, is_default DESC, id ASC);
 
 
---changeset meripick:011-ai-chat-history splitStatements:true endDelimiter:;
+--changeset heygoodly:011-ai-chat-history splitStatements:true endDelimiter:;
 CREATE TABLE IF NOT EXISTS public.ai_chat_sessions (
     id BIGSERIAL PRIMARY KEY,
     user_email VARCHAR(150) NOT NULL,
@@ -1204,7 +1204,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_chat_messages_session
     ON public.ai_chat_messages (session_id, id ASC);
 
 
---changeset meripick:012-seed-ai-i18n-messages splitStatements:true endDelimiter:;
+--changeset heygoodly:012-seed-ai-i18n-messages splitStatements:true endDelimiter:;
 INSERT INTO public.i18n_messages (message_key, message_en, message_vi, category, created_at, updated_at)
 SELECT v.k, v.en, v.vi, v.cat, NOW(), NOW()
 FROM (VALUES
@@ -1229,7 +1229,7 @@ FROM (VALUES
 WHERE NOT EXISTS (SELECT 1 FROM public.i18n_messages m WHERE m.message_key = v.k);
 
 
---changeset meripick:013-ai-chat-pro-features splitStatements:true endDelimiter:;
+--changeset heygoodly:013-ai-chat-pro-features splitStatements:true endDelimiter:;
 ALTER TABLE public.ai_chat_sessions ADD COLUMN IF NOT EXISTS is_pinned BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE public.ai_chat_sessions ADD COLUMN IF NOT EXISTS persona VARCHAR(60) DEFAULT 'general';
 ALTER TABLE public.ai_chat_sessions ADD COLUMN IF NOT EXISTS system_prompt TEXT;
@@ -1247,10 +1247,10 @@ FROM (VALUES
 ) AS v(k, en, vi, cat)
 WHERE NOT EXISTS (SELECT 1 FROM public.i18n_messages m WHERE m.message_key = v.k);
 
---changeset meripick:014-review-template-avatar splitStatements:true endDelimiter:;
+--changeset heygoodly:014-review-template-avatar splitStatements:true endDelimiter:;
 ALTER TABLE public.store_review_templates ADD COLUMN IF NOT EXISTS reviewer_avatar VARCHAR(500);
 
---changeset meripick:015-db-hygiene-and-media-dedup splitStatements:true endDelimiter:;
+--changeset heygoodly:015-db-hygiene-and-media-dedup splitStatements:true endDelimiter:;
 -- 1. Add SHA-256 & 64-bit pHash columns for 3-layer image deduplication
 ALTER TABLE public.media_items ADD COLUMN IF NOT EXISTS file_sha256 VARCHAR(64);
 ALTER TABLE public.media_items ADD COLUMN IF NOT EXISTS phash VARCHAR(16);
@@ -1266,7 +1266,7 @@ DROP INDEX IF EXISTS public.idx_categories_active;
 DROP INDEX IF EXISTS public.idx_tags_is_active;
 
 
---changeset meripick:016-affiliate-ads-tracking
+--changeset heygoodly:016-affiliate-ads-tracking
 CREATE TABLE IF NOT EXISTS ad_pixels (
     id                      BIGSERIAL PRIMARY KEY,
     platform                VARCHAR(24)  NOT NULL, -- META, TIKTOK
@@ -1333,7 +1333,7 @@ CREATE TABLE IF NOT EXISTS affiliate_conversions (
 CREATE INDEX IF NOT EXISTS idx_conversions_created ON affiliate_conversions (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_conversions_click ON affiliate_conversions (click_id);
 
---changeset meripick:017-social-publishing-postiz
+--changeset heygoodly:017-social-publishing-postiz
 CREATE TABLE IF NOT EXISTS social_connections (
     id                  BIGSERIAL PRIMARY KEY,
     api_base_url        VARCHAR(500) NOT NULL DEFAULT 'http://shared-postiz:5000/api/public/v1',
@@ -1419,7 +1419,7 @@ CREATE TABLE IF NOT EXISTS social_post_targets (
 CREATE INDEX IF NOT EXISTS idx_social_targets_post ON social_post_targets (social_post_id);
 
 
---changeset meripick:018-ai-automation-factory
+--changeset heygoodly:018-ai-automation-factory
 CREATE TABLE IF NOT EXISTS ai_prompt_settings (
     id                          BIGSERIAL PRIMARY KEY,
     persona                     VARCHAR(255) NOT NULL DEFAULT 'Senior Editorial & Affiliate Product Reviewer',
@@ -1527,7 +1527,7 @@ INSERT INTO ai_news_sources (name, category, rss_url, auto_enabled, max_articles
 ('Lifehacker', 'Consumer & Home', 'https://lifehacker.com/rss', FALSE, 2)
 ON CONFLICT (rss_url) DO NOTHING;
 
---changeset meripick:019-social-postiz-pro-features
+--changeset heygoodly:019-social-postiz-pro-features
 ALTER TABLE social_channels ADD COLUMN IF NOT EXISTS platform_settings JSONB NOT NULL DEFAULT '{}'::jsonb;
 ALTER TABLE social_posts ADD COLUMN IF NOT EXISTS first_comment_delay_minutes INT NOT NULL DEFAULT 0;
 ALTER TABLE social_posts ADD COLUMN IF NOT EXISTS thread_parts JSONB NOT NULL DEFAULT '[]'::jsonb;
@@ -1542,7 +1542,7 @@ ALTER TABLE social_posts ADD COLUMN IF NOT EXISTS last_analytics_sync_at TIMESTA
 CREATE INDEX IF NOT EXISTS idx_social_posts_evergreen ON social_posts (evergreen_enabled, evergreen_next_at);
 
 
---changeset meripick:020-rbac-growth-permissions splitStatements:true endDelimiter:;
+--changeset heygoodly:020-rbac-growth-permissions splitStatements:true endDelimiter:;
 INSERT INTO permissions (module, action, code, name, description) VALUES
   ('ai', 'chat', 'ai.chat', 'Use AI Assistant Chat', 'Chat with Core Hub AI Assistant using site AI Credits'),
   ('ai', 'automation', 'ai.automation', 'Run AI Content Automation', 'Create AI Brand Reviews, Rewrite US News, run Excel Batch jobs, and manage AI queue'),
@@ -1574,3 +1574,85 @@ JOIN permissions p ON p.code IN (
 )
 WHERE r.slug IN ('super_admin', 'admin')
 ON CONFLICT DO NOTHING;
+
+--changeset heygoodly:021-ai-knowledge-and-pipeline splitStatements:true endDelimiter:;
+ALTER TABLE ai_prompt_settings
+    ADD COLUMN IF NOT EXISTS pipeline_config JSONB NOT NULL DEFAULT '{}'::jsonb;
+
+CREATE TABLE IF NOT EXISTS ai_knowledge_docs (
+    id                  BIGSERIAL PRIMARY KEY,
+    doc_type            VARCHAR(40)  NOT NULL DEFAULT 'BRAND_VOICE', -- BRAND_VOICE, EDITORIAL_POLICY, NICHE_FACT, WINNING_EXAMPLE, PRODUCT_GUIDE
+    title               VARCHAR(220) NOT NULL,
+    summary             TEXT,
+    content             TEXT         NOT NULL,
+    tags                JSONB        NOT NULL DEFAULT '[]'::jsonb,
+    priority            INT          NOT NULL DEFAULT 50,
+    is_pinned           BOOLEAN      NOT NULL DEFAULT FALSE,
+    is_active           BOOLEAN      NOT NULL DEFAULT TRUE,
+    token_estimate      INT          NOT NULL DEFAULT 0,
+    created_by          VARCHAR(100),
+    created_at          TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+    updated_at          TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_ai_kb_docs_active_prio ON ai_knowledge_docs (is_active, is_pinned DESC, priority DESC, id DESC);
+
+CREATE TABLE IF NOT EXISTS ai_knowledge_chunks (
+    id                  BIGSERIAL PRIMARY KEY,
+    doc_id              BIGINT       NOT NULL REFERENCES ai_knowledge_docs(id) ON DELETE CASCADE,
+    chunk_index         INT          NOT NULL DEFAULT 0,
+    chunk_text          TEXT         NOT NULL,
+    token_estimate      INT          NOT NULL DEFAULT 0,
+    fts_vector          TSVECTOR GENERATED ALWAYS AS (to_tsvector('simple', coalesce(chunk_text, ''))) STORED,
+    created_at          TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_ai_kb_chunks_doc ON ai_knowledge_chunks (doc_id, chunk_index);
+CREATE INDEX IF NOT EXISTS idx_ai_kb_chunks_fts ON ai_knowledge_chunks USING GIN (fts_vector);
+
+CREATE TABLE IF NOT EXISTS ai_feedback_logs (
+    id                  BIGSERIAL PRIMARY KEY,
+    target_type         VARCHAR(32)  NOT NULL DEFAULT 'POST', -- POST, SOCIAL_POST, AI_IMAGE, CHAT
+    target_id           BIGINT,
+    rating              SMALLINT     NOT NULL DEFAULT 1,      -- 1 = upvote, -1 = downvote
+    reason_code         VARCHAR(64),
+    comment             TEXT,
+    promoted_rule       TEXT,
+    created_by          VARCHAR(100),
+    created_at          TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_created ON ai_feedback_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_ai_feedback_target ON ai_feedback_logs (target_type, target_id);
+
+INSERT INTO ai_writing_rules (code, name, target_type, outline_prompt, is_active) VALUES
+('AIDA_CONCISE', 'AIDA Concise High-Converting Review', 'BRAND_REVIEW', 'AIDA Concise (650-850 words, zero fluff): Attention (1-2 line sharp hook) -> Interest (3 bullet concrete specs/facts) -> Desire (honest Pros/Cons + who should buy) -> Action (clear verified deal CTA + 2 short FAQs).', TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+--changeset heygoodly:022-update-rbac-growth-labels splitStatements:true endDelimiter:;
+UPDATE permissions
+SET name = 'Create & Publish AI Reviews',
+    description = 'Create AI Brand Reviews, run Excel/CSV/Sheet batch jobs, and approve AI drafts'
+WHERE code = 'ai.automation';
+
+UPDATE permissions
+SET name = 'AI Credit Wallet & Billing',
+    description = 'View AI Credit balance, usage ledger, and create VietQR / USDT top-up orders'
+WHERE code = 'ai.billing';
+
+UPDATE permissions
+SET name = 'AI Voice, Rules & Knowledge Base',
+    description = 'Configure AI persona, writing tone, per-site Knowledge Base, and auto-publish policies'
+WHERE code = 'ai.settings';
+
+UPDATE permissions
+SET name = 'View Social Timeline & Analytics',
+    description = 'Inspect social overview, scheduled timeline, and engagement analytics'
+WHERE code = 'social.view';
+
+UPDATE permissions
+SET name = 'Compose & Publish Social Posts',
+    description = 'Draft AI captions, attach images/posters/videos, schedule or publish to FB, IG, Threads & TikTok'
+WHERE code = 'social.publish';
+
+UPDATE permissions
+SET name = 'Manage Social Channels & Peak Slots',
+    description = 'Connect (No-BM / BM), sync, pause, or disconnect FB/IG/Threads/TikTok channels, Auto-Comment & peak time slots'
+WHERE code = 'social.channels';
