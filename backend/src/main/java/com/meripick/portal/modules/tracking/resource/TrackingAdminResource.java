@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.tracking.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 import com.meripick.portal.common.dto.ApiResponse;
 import com.meripick.portal.common.dto.PageResponse;
 import com.meripick.portal.modules.tracking.entity.AffiliateConversionEntity;
@@ -27,6 +30,7 @@ import java.util.Map;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission(PermissionConstants.SETTING_GENERAL)
 public class TrackingAdminResource {
 
     private final TrackingService trackingService;

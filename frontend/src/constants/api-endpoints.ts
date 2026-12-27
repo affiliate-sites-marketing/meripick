@@ -150,6 +150,7 @@ export const API_ENDPOINTS = {
     SOCIAL_DIRECT_CONNECT_ACCOUNTS: '/api/v1/admin/social/direct/connect-accounts',
     SOCIAL_DIRECT_CONNECT_IG_TOKEN: '/api/v1/admin/social/direct/connect-ig-token',
     SOCIAL_DIRECT_CONNECT_BM_TOKEN: '/api/v1/admin/social/direct/connect-bm-token',
+    SOCIAL_DIRECT_INSPECT_TOKEN: '/api/v1/admin/social/direct/inspect-token',
     AI_POST_REWRITE: (postId: number | string) => `/api/v1/admin/ai/posts/${postId}/rewrite`,
     AI_EXTRACT_AD_BLUEPRINT: '/api/v1/admin/ai/extract-ad-blueprint',
     AI_ENHANCE_IMAGE_PROMPT: '/api/v1/admin/ai/enhance-image-prompt',

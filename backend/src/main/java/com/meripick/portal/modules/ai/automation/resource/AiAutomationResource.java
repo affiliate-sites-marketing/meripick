@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.ai.automation.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 import com.meripick.portal.common.dto.ApiResponse;
 import com.meripick.portal.common.dto.PageResponse;
 import com.meripick.portal.modules.ai.automation.entity.AiAutomationJobEntity;
@@ -28,6 +31,7 @@ import java.util.Map;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission({PermissionConstants.POST_CREATE, PermissionConstants.SETTING_GENERAL})
 public class AiAutomationResource {
 
     private final AiAutomationService service;

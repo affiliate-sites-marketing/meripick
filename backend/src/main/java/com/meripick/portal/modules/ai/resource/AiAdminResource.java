@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.ai.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.meripick.portal.common.dto.ApiResponse;
 import com.meripick.portal.modules.ai.service.AiAdminService;
@@ -33,6 +36,7 @@ import java.util.Map;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission({PermissionConstants.POST_CREATE, PermissionConstants.POST_UPDATE})
 public class AiAdminResource {
 
     private final AiAdminService aiAdminService;

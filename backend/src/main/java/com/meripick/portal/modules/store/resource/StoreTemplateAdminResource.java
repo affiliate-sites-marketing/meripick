@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.store.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 import com.meripick.portal.common.dto.ApiResponse;
 import com.meripick.portal.modules.store.service.StoreAdminService;
 import com.meripick.portal.modules.store.service.StoreAdminService.FaqTemplateDto;
@@ -22,6 +25,7 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission({PermissionConstants.STORE_UPDATE, PermissionConstants.STORE_VIEW})
 public class StoreTemplateAdminResource {
 
     private final StoreAdminService storeAdminService;

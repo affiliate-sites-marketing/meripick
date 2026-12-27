@@ -741,6 +741,22 @@ export default function SocialPlatformGuidePanel({
           </div>
         </div>
 
+        {/* 30-Second Quick Summary Checklist */}
+        <div className="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
+          <div className="text-[10px] font-black text-emerald-800 uppercase flex items-center gap-1">
+            <CheckCircle2 size={11} className="text-emerald-600" />
+            {isVi ? 'Tóm tắt nhanh 3 bước (30 giây)' : '3-Step Quick Summary (30s)'}
+          </div>
+          <ul className="space-y-1 text-[10.5px] text-emerald-950 font-semibold">
+            {g.steps.slice(0, 3).map((s, i) => (
+              <li key={i} className="flex items-start gap-1.5">
+                <span className="font-black text-emerald-700">{i + 1}.</span>
+                <span>{isVi ? s.titleVi : s.titleEn}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Capabilities Grid */}
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
           <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200/80">

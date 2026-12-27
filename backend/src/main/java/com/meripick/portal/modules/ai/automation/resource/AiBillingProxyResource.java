@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.ai.automation.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 
 import com.meripick.portal.common.http.SharedHttpClient;
 import com.meripick.portal.common.dto.ApiResponse;
@@ -31,6 +34,7 @@ import java.util.Map;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission(PermissionConstants.SETTING_GENERAL)
 public class AiBillingProxyResource {
 
     private final String coreHubUrl;

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SITE_SLUG, SITE_URL } from '@/constants/site';
 import { ROUTES } from '@/constants/routes';
+import { verifyAdminRpcAuth } from '@/lib/server/verifyAdminRpcAuth';
 
 const BACKEND_BASE = (
   process.env.BACKEND_INTERNAL_URL ||
@@ -11,7 +12,7 @@ const BACKEND_BASE = (
 function getIndexNowKey(): string {
   return SITE_SLUG === 'heyworthly'
     ? 'heyworthly2026indexnow8899ccdd'
-    : 'meripick2026indexnow8899aabb';
+    : 'heygoodly2026indexnow8899aabb';
 }
 
 async function fetchBackendJson<T>(path: string): Promise<T | null> {
@@ -34,6 +35,9 @@ function unwrapItems<T>(raw: any): T[] {
 }
 
 export async function POST(request: NextRequest) {
+  if (!(await verifyAdminRpcAuth(request))) {
+    return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 });
+  }
   try {
     let customPaths: string[] = [];
     try {

@@ -1,5 +1,8 @@
 package com.meripick.portal.modules.social.resource;
 
+import com.meripick.portal.common.constant.PermissionConstants;
+import com.meripick.portal.modules.auth.security.RequirePermission;
+
 import com.meripick.portal.common.dto.ApiResponse;
 import com.meripick.portal.common.dto.PageResponse;
 import com.meripick.portal.modules.social.entity.SocialChannelEntity;
@@ -35,6 +38,7 @@ import java.util.Optional;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @RunOnVirtualThread
+@RequirePermission({PermissionConstants.POST_CREATE, PermissionConstants.SETTING_GENERAL})
 public class SocialAdminResource {
 
     public record ConnectionRequest(String apiBaseUrl, String apiKey, String defaultTimezone, List<String> queueTimeSlots) {}
@@ -104,10 +108,10 @@ public class SocialAdminResource {
         )));
         String domainAttr = !postizCookieDomain.isBlank() ? "; Domain=" + postizCookieDomain + "; Secure" : "";
         if (res.ssoAuthToken() != null && !res.ssoAuthToken().isBlank()) {
-            builder.header("Set-Cookie", "auth=" + res.ssoAuthToken() + "; Path=/; Max-Age=604800; SameSite=Lax" + domainAttr);
+            builder.header("Set-Cookie", "auth=" + res.ssoAuthToken() + "; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax" + domainAttr);
         }
         if (res.organizationId() != null && !res.organizationId().isBlank()) {
-            builder.header("Set-Cookie", "showorg=" + res.organizationId() + "; Path=/; Max-Age=604800; SameSite=Lax" + domainAttr);
+            builder.header("Set-Cookie", "showorg=" + res.organizationId() + "; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax" + domainAttr);
         }
         return builder.build();
     }
